@@ -1,0 +1,6 @@
+aiohttp>=3.9
+pillow>=10.0
+numpy>=1.26
+pyvirtualcam>=0.11
+cryptography>=42.0
+qrcode>=7.0

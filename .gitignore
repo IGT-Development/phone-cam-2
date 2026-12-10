@@ -1,0 +1,10 @@
+# артефакты сборки и рантайма — в репозитории только исходники
+.venv/
+build/
+__pycache__/
+server.exe
+PhoneCam.exe
+cert.pem
+key.pem
+server.log
+*.pyc
