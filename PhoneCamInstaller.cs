@@ -31,7 +31,7 @@ static class PhoneCamInstaller
 {
     const string Clsid = "{A3FCE0F5-3493-419F-958A-ABA1250EC20B}";
     const string CategoryVideoIn = "{860BB310-5D01-11D0-BD3B-00A0C911CE86}";
-    const string CamName = "Phone Cam";
+    const string CamName = "Phone Cam 2";
     const string RuleName = "PhoneCam";
     const string RunValueName = "PhoneCam2";
 
@@ -65,8 +65,8 @@ static class PhoneCamInstaller
         catch (Exception e)
         {
             if (!silent)
-                MessageBox.Show("Ошибка PhoneCamSetup: " + e.Message,
-                    "PhoneCam", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Ошибка Phone Cam 2 Setup: " + e.Message,
+                    "Phone Cam 2", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
     }
@@ -78,8 +78,8 @@ static class PhoneCamInstaller
         KillRunningUnder(target);
         Directory.CreateDirectory(target);
 
-        WriteResource(Path.Combine(target, "PhoneCam.exe"), "PhoneCam.exe");
-        WriteResource(Path.Combine(target, "server.exe"), "server.exe");
+        WriteResource(Path.Combine(target, "Phone Cam 2.exe"), "PhoneCam.exe");
+        WriteResource(Path.Combine(target, "Phone Cam 2 server.exe"), "server.exe");
         WriteResource(Path.Combine(target, "phone.html"), "phone.html");
         WriteResource(Path.Combine(target, "preview.html"), "preview.html");
         WriteResource(Path.Combine(target, "phonecam.ico"), "phonecam.ico");
@@ -97,23 +97,23 @@ static class PhoneCamInstaller
         if (string.Equals(target, TargetDir(), StringComparison.OrdinalIgnoreCase))
         {
             MakeShortcut(Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "PhoneCam.lnk"),
-                Path.Combine(target, "PhoneCam.exe"), target,
+                Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Phone Cam 2.lnk"),
+                Path.Combine(target, "Phone Cam 2.exe"), target,
                 Path.Combine(target, "phonecam.ico"));
             MakeShortcut(Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.Programs), "PhoneCam.lnk"),
-                Path.Combine(target, "PhoneCam.exe"), target,
+                Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Phone Cam 2.lnk"),
+                Path.Combine(target, "Phone Cam 2.exe"), target,
                 Path.Combine(target, "phonecam.ico"));
         }
 
         if (!silent)
         {
             DialogResult r = MessageBox.Show(
-                "PhoneCam установлен в:\n" + target +
-                "\n\nЗапустить PhoneCam сейчас?",
-                "PhoneCam", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                "Phone Cam 2 установлен в:\n" + target +
+                "\n\nЗапустить Phone Cam 2 сейчас?",
+                "Phone Cam 2", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
             if (r == DialogResult.Yes)
-                Launch(Path.Combine(target, "PhoneCam.exe"), target);
+                Launch(Path.Combine(target, "Phone Cam 2.exe"), target);
         }
         return true;
     }
@@ -160,9 +160,9 @@ static class PhoneCamInstaller
         if (!silent)
         {
             DialogResult r = MessageBox.Show(
-                "Удалить PhoneCam полностью?\n\nБудут стёрты все созданные файлы (DLL, exe, страницы), " +
+                "Удалить Phone Cam 2 полностью?\n\nБудут стёрты все созданные файлы (DLL, exe, страницы), " +
                 "запись о камере «" + CamName + "\" в реестре и автозапуск.",
-                "PhoneCam", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                "Phone Cam 2", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (r != DialogResult.Yes) return false;
         }
 
@@ -184,8 +184,8 @@ static class PhoneCamInstaller
         TryFirewall("delete");
 
         // ярлыки
-        try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "PhoneCam.lnk")); } catch { }
-        try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "PhoneCam.lnk")); } catch { }
+        try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Phone Cam 2.lnk")); } catch { }
+        try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Phone Cam 2.lnk")); } catch { }
 
         // файлы: всё, кроме самого себя — себя добьёт отложенная команда cmd
         string self = Application.ExecutablePath;
@@ -196,8 +196,8 @@ static class PhoneCamInstaller
 
         if (!silent)
             MessageBox.Show(
-                "PhoneCam удалён: файлы и DLL стёрты, камера убрана из реестра, автозапуск выключен.",
-                "PhoneCam", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                "Phone Cam 2 удалён: файлы и DLL стёрты, камера убрана из реестра, автозапуск выключен.",
+                "Phone Cam 2", MessageBoxButtons.OK, MessageBoxIcon.Information);
         return true;
     }
 
@@ -222,7 +222,7 @@ static class PhoneCamInstaller
 
     static void KillRunningUnder(string target)
     {
-        string[] names = { "PhoneCam", "server" };
+        string[] names = { "Phone Cam 2", "Phone Cam 2 server" };
         foreach (string name in names)
         {
             Process[] procs;

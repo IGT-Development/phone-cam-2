@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>PhoneCam — превью на ПК</title>
+<title>Phone Cam 2 — превью на ПК</title>
 <style>
   body { margin:0; background:#111418; color:#e8eaed; font-family: system-ui, sans-serif; padding:20px; }
   h2 { margin:0 0 12px; font-size:18px; }
@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<h2>PhoneCam — что получает ПК</h2>
+<h2>Phone Cam 2 — что получает ПК</h2>
 <img id="img" src="/mjpeg" alt="ожидание кадров с телефона...">
 <div class="stats" id="stats">загрузка...</div>
 <script>
@@ -28,9 +28,9 @@ async function poll() {
     document.getElementById('stats').innerHTML =
       `кадров получено: <b>${s.frames}</b> · последний кадр: <b>${age}</b> с назад · ` +
       `режим телефона: <b>${stale ? 'нет передачи' : mode}</b><br>` +
-      `камера «Phone Cam»: <b>${s.resolution} @ ${s.fps_target} к/с</b> · ${cam}`;
+      `камера «Phone Cam 2»: <b>${s.resolution} @ ${s.fps_target} к/с</b> · ${cam}`;
   } catch (e) {
-    document.getElementById('stats').textContent = 'PhoneCam не отвечает';
+    document.getElementById('stats').textContent = 'Phone Cam 2 не отвечает';
   }
   setTimeout(poll, 2000);
 }

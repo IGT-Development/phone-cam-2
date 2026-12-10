@@ -4,6 +4,8 @@ build/
 __pycache__/
 server.exe
 PhoneCam.exe
+Phone Cam 2.exe
+Phone Cam 2 server.exe
 cert.pem
 key.pem
 server.log

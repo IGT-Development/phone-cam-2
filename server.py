@@ -1,9 +1,9 @@
 """
-PhoneCam — трансляция видео с камеры Android-телефона на ПК как виртуальная камера.
+Phone Cam 2 — трансляция видео с камеры Android-телефона на ПК как виртуальная камера.
 
 Схемы:
   Телефон (браузер, страница /)  --WebSocket /stream, JPEG-кадры-->  сервер
-  Сервер  --pyvirtualcam-->  виртуальная камера «Phone Cam»  -->  Discord и др.
+  Сервер  --pyvirtualcam-->  виртуальная камера «Phone Cam 2»  -->  Discord и др.
 
 Эндпоинты:
   /          — страница для телефона
@@ -34,7 +34,7 @@ import threading
 import time
 from pathlib import Path
 
-if getattr(sys, "frozen", False):  # PyInstaller: файлы лежат рядом с server.exe
+if getattr(sys, "frozen", False):  # PyInstaller: файлы лежат рядом с Phone Cam 2 server.exe
     BASE = Path(sys.executable).resolve().parent
 else:
     BASE = Path(__file__).resolve().parent
@@ -80,7 +80,7 @@ LOG_FILE = BASE / "server.log"
 
 
 def init_log() -> None:
-    """Чистый журнал при старте: UTF-8, рядом с server.exe."""
+    """Чистый журнал при старте: UTF-8, рядом с Phone Cam 2 server.exe."""
     try:
         with open(LOG_FILE, "w", encoding="utf-8"):
             pass
@@ -153,7 +153,7 @@ def make_placeholder() -> Image.Image:
     d = ImageDraw.Draw(img)
     lines = [
         ("Камера не подключена", 46, (240, 243, 247), 66),
-        ("Включи PhoneCam на компьютере", 28, (172, 180, 192), 44),
+        ("Включи Phone Cam 2 на компьютере", 28, (172, 180, 192), 44),
         ("и нажми «Запустить камеру» в мобильном приложении", 26, (172, 180, 192), 42),
     ]
     y = (CAM_H - sum(h for *_x, h in lines)) // 2
@@ -215,15 +215,15 @@ def init_virtualcam() -> None:
 
         _cam = pyvirtualcam.Camera(width=CAM_W, height=CAM_H, fps=CAM_FPS, backend="obs")
         _stats["cam_active"] = True
-        log(f"виртуальная камера «Phone Cam»: {CAM_W}x{CAM_H} @ {CAM_FPS} fps")
-        log("В Discord выбирай «Phone Cam» в настройках камеры.")
+        log(f"виртуальная камера «Phone Cam 2»: {CAM_W}x{CAM_H} @ {CAM_FPS} fps")
+        log("В Discord выбирай «Phone Cam 2» в настройках камеры.")
     except Exception as e:  # noqa: BLE001
         _stats["cam_error"] = str(e)
         log(f"НЕ удалось запустить виртуальную камеру: {e}")
         if "could not be started" in str(e):
             log("Похоже, канал занят: если OBS запущен, выключи в нём виртуальную камеру.")
         else:
-            log("Виртуальная камера не зарегистрирована — запусти PhoneCam.exe из папки PhoneCam 2.")
+            log("Виртуальная камера не зарегистрирована — запусти Phone Cam 2.exe.")
 
 
 def cam_loop() -> None:
@@ -399,7 +399,7 @@ def ensure_cert() -> bool:
         import datetime as dt
 
         key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "PhoneCam")])
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Phone Cam 2")])
         san_items = [x509.DNSName("localhost"), x509.DNSName(socket.gethostname() + ".local")]
         lan = detect_lan_ip()
         if lan:

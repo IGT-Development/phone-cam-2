@@ -29,7 +29,7 @@ class PhoneCamLauncher
     internal const string Clsid = "{A3FCE0F5-3493-419F-958A-ABA1250EC20B}";
     // категория DirectShow «Video Input Devices» — отсюда приложения берут имя камеры
     internal const string CategoryVideoIn = "{860BB310-5D01-11D0-BD3B-00A0C911CE86}";
-    internal const string CamName = "Phone Cam";
+    internal const string CamName = "Phone Cam 2";
     const string TargetDirName = "PhoneCam2";
     internal const string RuleName = "PhoneCam";
     internal const int HttpPort = 8444;
@@ -118,9 +118,9 @@ class PhoneCamLauncher
         if (!createdNew)
         {
             MessageBox.Show(
-                "PhoneCam уже запущен.\n\n" +
-                "Смотри окно PhoneCam или значок PhoneCam в трее.",
-                "PhoneCam", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                "Phone Cam 2 уже запущен.\n\n" +
+                "Смотри окно Phone Cam 2 или значок Phone Cam 2 в трее.",
+                "Phone Cam 2", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 
@@ -138,7 +138,7 @@ class PhoneCamLauncher
     {
         try
         {
-            Process[] procs = Process.GetProcessesByName("server");
+            Process[] procs = Process.GetProcessesByName("Phone Cam 2 server");
             foreach (Process p in procs)
             {
                 try
@@ -181,7 +181,7 @@ class PhoneCamLauncher
         try { if (Directory.Exists(target)) Directory.Delete(target, true); } catch { }
         MessageBox.Show(
             "Камера «" + CamName + "» удалена из системы.\nАвтозапуск выключен.",
-            "PhoneCam", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            "Phone Cam 2", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     internal static void SetAutostart(bool on)
@@ -445,7 +445,7 @@ class MainForm : Form
         _demoOverlay = args.Length > 0 && args[0].ToLowerInvariant() == "/demo-overlay";
         _startHidden = _settings.StartMinimized || autoStartArg;
 
-        Text = "PhoneCam";
+        Text = "Phone Cam 2";
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
@@ -478,7 +478,7 @@ class MainForm : Form
         if (_settings.AutoStartServer)
             StartServer();
         else
-            SetServerState("PhoneCam выключен — автозапуск можно включить в «Настройках»", Gray);
+            SetServerState("Phone Cam 2 выключен — автозапуск можно включить в «Настройках»", Gray);
     }
 
     void BuildUi()
@@ -492,7 +492,7 @@ class MainForm : Form
         _lblServer = new Label();
         _lblServer.Left = 12; _lblServer.Top = 8; _lblServer.AutoSize = true;
         _lblServer.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-        _lblServer.Text = "PhoneCam: выключен";
+        _lblServer.Text = "Phone Cam 2: выключен";
         _lblServer.BackColor = fill;
         pnlStatus.Controls.Add(_lblServer);
 
@@ -500,7 +500,7 @@ class MainForm : Form
         _lblCam.Left = 12; _lblCam.Top = 38; _lblCam.AutoSize = true;
         _lblCam.ForeColor = Gray;
         _lblCam.BackColor = fill;
-        _lblCam.Text = "Камера «Phone Cam»: пока не работает";
+        _lblCam.Text = "Камера «Phone Cam 2»: пока не работает";
         pnlStatus.Controls.Add(_lblCam);
 
         var pnlQr = new RoundedPanel();
@@ -529,7 +529,7 @@ class MainForm : Form
         _lblAddrNote.ForeColor = Gray;
         _lblAddrNote.BackColor = fill;
         _lblAddrNote.TextAlign = ContentAlignment.MiddleCenter;
-        _lblAddrNote.Text = "Код появится после включения PhoneCam";
+        _lblAddrNote.Text = "Код появится после включения Phone Cam 2";
         pnlQr.Controls.Add(_lblAddrNote);
 
         _lblPhone = new Label();
@@ -558,7 +558,7 @@ class MainForm : Form
 
         _btnStartStop = new DarkButton();
         _btnStartStop.Left = 16; _btnStartStop.Top = 410; _btnStartStop.Width = 180; _btnStartStop.Height = 36;
-        _btnStartStop.Text = "Включить PhoneCam";
+        _btnStartStop.Text = "Включить Phone Cam 2";
         _btnStartStop.Accent = Green;
         _btnStartStop.Click += delegate { ToggleServer(); };
         Controls.Add(_btnStartStop);
@@ -596,16 +596,16 @@ class MainForm : Form
         _tray = new NotifyIcon();
         try { _tray.Icon = PhoneCamLauncher.LoadAppIcon(); }
         catch { _tray.Icon = SystemIcons.Application; }
-        _tray.Text = "PhoneCam — камера телефона на ПК";
+        _tray.Text = "Phone Cam 2 — камера телефона на ПК";
         _tray.Visible = true;
 
         var menu = new ContextMenuStrip();
 
-        var miShow = new ToolStripMenuItem("Показать PhoneCam");
+        var miShow = new ToolStripMenuItem("Показать Phone Cam 2");
         miShow.Click += delegate { ShowFromTray(); };
         menu.Items.Add(miShow);
 
-        _miServer = new ToolStripMenuItem("Включить PhoneCam");
+        _miServer = new ToolStripMenuItem("Включить Phone Cam 2");
         _miServer.Click += delegate { ToggleServer(); };
         menu.Items.Add(_miServer);
 
@@ -637,7 +637,7 @@ class MainForm : Form
         _trayHintShown = true;
         try
         {
-            _tray.ShowBalloonTip(4000, "PhoneCam работает в трее",
+            _tray.ShowBalloonTip(4000, "Phone Cam 2 работает в трее",
                 "Камера и трансляция продолжают работать. Открыть окно — двойной клик по значку.",
                 ToolTipIcon.Info);
         }
@@ -651,7 +651,7 @@ class MainForm : Form
             // служебный режим проверки индикатора: окно поверх всего, вуаль на 4 секунды
             TopMost = true;
             ShowFromTray();
-            BeginBusy("Включение PhoneCam…");
+            BeginBusy("Включение Phone Cam 2…");
             var t = new WinTimer();
             t.Interval = 4000;
             t.Tick += delegate { t.Stop(); t.Dispose(); EndBusy(); };
@@ -705,7 +705,7 @@ class MainForm : Form
         _lblServer.Text = text;
         _lblServer.ForeColor = color;
         bool running = _server != null && !_server.HasExited;
-        string bt = running ? "Выключить PhoneCam" : "Включить PhoneCam";
+        string bt = running ? "Выключить Phone Cam 2" : "Включить Phone Cam 2";
         _btnStartStop.Text = bt;
         if (_miServer != null) _miServer.Text = bt;
     }
@@ -739,14 +739,14 @@ class MainForm : Form
     void StartServer()
     {
         if (_server != null && !_server.HasExited) return;
-        string serverExe = Path.Combine(_baseDir, "server.exe");
+        string serverExe = Path.Combine(_baseDir, "Phone Cam 2 server.exe");
         if (!File.Exists(serverExe))
         {
-            AppendLog("Рядя с PhoneCam.exe нет server.exe — распакуй архив целиком.", Red);
-            SetServerState("PhoneCam выключен — рядом с программой нет server.exe", Gray);
+            AppendLog("Phone Cam 2 server.exe не найден — переустанови Phone Cam 2.", Red);
+            SetServerState("Phone Cam 2 выключен — рядом нет Phone Cam 2 server.exe", Gray);
             return;
         }
-        BeginBusy("Включение PhoneCam…");
+        BeginBusy("Включение Phone Cam 2…");
         // все долгие шаги (проверка портов, прибитие сирот, старт процесса) — в фоне,
         // UI-поток свободен, а пользователь видит индикатор
         ThreadPool.QueueUserWorkItem(delegate
@@ -794,20 +794,20 @@ class MainForm : Form
         if (err != null)
         {
             EndBusy();
-            AppendLog("Не удалось включить PhoneCam: " + err.Message, Red);
-            SetServerState("PhoneCam: выключен", Gray);
+            AppendLog("Не удалось включить Phone Cam 2: " + err.Message, Red);
+            SetServerState("Phone Cam 2: выключен", Gray);
             return;
         }
         if (portBusy)
         {
             EndBusy();
-            AppendLog("Другая программа занимает тот же адрес — PhoneCam не включён.", Red);
-            SetServerState("PhoneCam: адрес занят другой программой", Yellow);
+            AppendLog("Другая программа занимает тот же адрес — Phone Cam 2 не включён.", Red);
+            SetServerState("Phone Cam 2: адрес занят другой программой", Yellow);
             return;
         }
         _server = proc;
-        SetServerState("PhoneCam: включается…", Yellow);
-        SetLog("PhoneCam включён. Наведи камеру телефона на код выше.", Green);
+        SetServerState("Phone Cam 2: включается…", Yellow);
+        SetLog("Phone Cam 2 включён. Наведи камеру телефона на код выше.", Green);
         // индикатор снимется, когда сервер ответит на /status (см. ApplyStatus)
         _busyAwaitStatus = true;
     }
@@ -823,7 +823,7 @@ class MainForm : Form
         if (!wasRunning)
         {
             _server = null;
-            SetServerState("PhoneCam: выключен", Gray);
+            SetServerState("Phone Cam 2: выключен", Gray);
             return;
         }
         Process srv = _server;
@@ -837,10 +837,10 @@ class MainForm : Form
                 srv.WaitForExit(3000);
             }
             catch { }
-            SetServerState("PhoneCam: выключен", Gray);
+            SetServerState("Phone Cam 2: выключен", Gray);
             return;
         }
-        BeginBusy("Выключение PhoneCam…");
+        BeginBusy("Выключение Phone Cam 2…");
         // server.exe — родитель загрузчика PyInstaller: убиваем всё дерево,
         // иначе дочерний процесс продолжит держать порты и виртуальную камеру
         ThreadPool.QueueUserWorkItem(delegate
@@ -869,8 +869,8 @@ class MainForm : Form
                 BeginInvoke((MethodInvoker)delegate
                 {
                     EndBusy();
-                    SetServerState("PhoneCam: выключен", Gray);
-                    SetLog("PhoneCam выключен.", Gray);
+                    SetServerState("Phone Cam 2: выключен", Gray);
+                    SetLog("Phone Cam 2 выключен.", Gray);
                     ClearConnectionInfo();
                 });
             }
@@ -907,9 +907,9 @@ class MainForm : Form
     {
         if (srv != null && srv.HasExited)
         {
-            SetLog("PhoneCam выключился с ошибкой. Подробности в файле server.log.", Red);
+            SetLog("Phone Cam 2 выключился с ошибкой. Подробности в файле server.log.", Red);
             _server = null;
-            SetServerState("PhoneCam: выключен", Gray);
+            SetServerState("Phone Cam 2: выключен", Gray);
             ClearConnectionInfo();
             srv = null;
         }
@@ -920,9 +920,9 @@ class MainForm : Form
         {
             _lastFrames = -1;
             if (srv == null && portFree)
-                SetServerState("PhoneCam: выключен", Gray);
-            SetText(_lblPhone, "Трансляция: PhoneCam не отвечает", Gray);
-            SetText(_lblCam, "Камера «Phone Cam»: пока не работает", Gray);
+                SetServerState("Phone Cam 2: выключен", Gray);
+            SetText(_lblPhone, "Трансляция: Phone Cam 2 не отвечает", Gray);
+            SetText(_lblCam, "Камера «Phone Cam 2»: пока не работает", Gray);
             SetText(_lblStats, "Кадры с телефона: —", Gray);
             ClearConnectionInfo();
             _lastPollAt = now;
@@ -930,8 +930,8 @@ class MainForm : Form
             if (_busyAwaitStatus && (now - _busyStart).TotalSeconds > 20)
             {
                 EndBusy();
-                AppendLog("PhoneCam не ответил за 20 секунд. Подробности в файле server.log.", Red);
-                SetServerState("PhoneCam: не отвечает", Yellow);
+                AppendLog("Phone Cam 2 не ответил за 20 секунд. Подробности в файле server.log.", Red);
+                SetServerState("Phone Cam 2: не отвечает", Yellow);
             }
             // сервера нет — опрашиваем реже, интерфейс остаётся свободным
             if (_poll.Interval < 5000) _poll.Interval += 1000;
@@ -985,23 +985,23 @@ class MainForm : Form
         _lastPollAt = now;
 
         if (srv != null && !srv.HasExited)
-            SetServerState("PhoneCam: включён — телефон может подключиться", Green);
+            SetServerState("Phone Cam 2: включён — телефон может подключиться", Green);
         else if (srv == null)
-            SetServerState("PhoneCam уже работает", Yellow);
+            SetServerState("Phone Cam 2 уже работает", Yellow);
 
         if (camActive)
         {
-            _lblCam.Text = "Камера «Phone Cam»: работает";
+            _lblCam.Text = "Камера «Phone Cam 2»: работает";
             _lblCam.ForeColor = Green;
         }
         else if (camError != null && camError.Length > 0)
         {
-            _lblCam.Text = "Камера «Phone Cam»: ошибка — " + camError;
+            _lblCam.Text = "Камера «Phone Cam 2»: ошибка — " + camError;
             _lblCam.ForeColor = Red;
         }
         else
         {
-            _lblCam.Text = "Камера «Phone Cam»: пока не работает";
+            _lblCam.Text = "Камера «Phone Cam 2»: пока не работает";
             _lblCam.ForeColor = Gray;
         }
 
@@ -1181,7 +1181,7 @@ class MainForm : Form
     {
         using (var dlg = new Form())
         {
-            dlg.Text = "Настройки PhoneCam";
+            dlg.Text = "Настройки Phone Cam 2";
             dlg.FormBorderStyle = FormBorderStyle.FixedDialog;
             dlg.StartPosition = FormStartPosition.CenterParent;
             dlg.ClientSize = new Size(460, 252);
@@ -1195,7 +1195,7 @@ class MainForm : Form
 
             var cbAuto = new DarkCheckBox();
             cbAuto.SetBounds(16, 16, 420, 24);
-            cbAuto.Text = "Запускать PhoneCam вместе с Windows";
+            cbAuto.Text = "Запускать Phone Cam 2 вместе с Windows";
             cbAuto.Checked = _settings.AutoStart;
 
             var cbMinStart = new DarkCheckBox();
@@ -1210,7 +1210,7 @@ class MainForm : Form
 
             var cbAutoServer = new DarkCheckBox();
             cbAutoServer.SetBounds(16, 100, 420, 24);
-            cbAutoServer.Text = "Включать PhoneCam автоматически при запуске программы";
+            cbAutoServer.Text = "Включать Phone Cam 2 автоматически при запуске программы";
             cbAutoServer.Checked = _settings.AutoStartServer;
 
             var lblInfo = new Label();
@@ -1218,7 +1218,7 @@ class MainForm : Form
             lblInfo.Width = 428; lblInfo.Height = 62;
             lblInfo.ForeColor = Gray;
             lblInfo.Font = new Font("Segoe UI", 8.5F);
-            lblInfo.Text = "В трее PhoneCam продолжает работать: камера и трансляция не прерываются.\nВыход: правый клик по значку в трее → «Выход».";
+            lblInfo.Text = "В трее Phone Cam 2 продолжает работать: камера и трансляция не прерываются.\nВыход: правый клик по значку в трее → «Выход».";
 
             var ok = new DarkButton();
             ok.Left = 276; ok.Top = 204; ok.Width = 84; ok.Height = 28;
